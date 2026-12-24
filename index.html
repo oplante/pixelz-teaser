@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelz — Drop AR in real life</title>
+<meta name="description" content="Pixelz is a real-life AR experience on your phone. Pin voice and video pixels to real spots around your city. Walk up, unlock, play. Coming soon.">
+<link rel="canonical" href="https://pixelz.twohomebell.com/">
+<meta name="theme-color" content="#F8FAFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixelz">
+<meta property="og:title" content="Pixelz — Drop AR in real life">
+<meta property="og:description" content="Pixelz is a real-life AR experience on your phone. Pin voice and video pixels to real spots around your city. Walk up, unlock, play. Coming soon.">
+<meta property="og:url" content="https://pixelz.twohomebell.com/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pixelz — Drop AR in real life">
+<meta name="twitter:description" content="Pixelz is a real-life AR experience on your phone. Pin voice and video pixels to real spots around your city. Walk up, unlock, play. Coming soon.">
+<link rel="preload" href="fonts/bricolage.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/jakarta.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/dmmono.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/dmmono-medium.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.ttf") format("truetype");font-weight:200 800;font-display:block}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/jakarta.ttf") format("truetype");font-weight:200 800;font-display:block}
+@font-face{font-family:"DM Mono";src:url("fonts/dmmono.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:"DM Mono";src:url("fonts/dmmono-medium.ttf") format("truetype");font-weight:500;font-display:block}
+
+:root{
+  --bg:#F8FAFF; --ink:#0E1117; --muted:#4B5263;
+  --cobalt:#2355FF; --tangerine:#FF541F; --mint:#00D68F; --sun:#FFD84D;
+  --line:#DDE3F0; --card:#FFFFFF;
+  --r:22px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;
+  font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+
+/* nav */
+.top{height:76px}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:36px;height:36px;flex:none}
+.m-tile{fill:var(--cobalt)}
+.m-px{fill:#fff}
+.m-wave{fill:var(--sun)}
+.wordmark{font-family:"Bricolage Grotesque";font-weight:800;font-size:27px;letter-spacing:-0.03em;font-variation-settings:"opsz" 96}
+.top-right{display:flex;align-items:center;gap:14px}
+.soon{
+  display:inline-flex;align-items:center;
+  font-family:"Bricolage Grotesque";font-weight:800;font-size:14px;letter-spacing:.01em;
+  background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.nav-tag{font-family:"DM Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-top:40px;padding-bottom:64px}
+.chip-row{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.chip{font-family:"DM Mono",monospace;font-size:12.5px;font-weight:500;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);background:#fff}
+.chip.blue{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+h1{
+  font-family:"Bricolage Grotesque";font-weight:800;font-variation-settings:"opsz" 96;
+  font-size:clamp(56px,7.4vw,104px);line-height:.9;letter-spacing:-0.045em;margin:0 0 24px;
+}
+h1 span{display:block}
+h1 .pop{color:var(--cobalt)}
+h1 .pop em{font-style:normal;position:relative;display:inline-block}
+h1 .pop em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.16em;background:var(--tangerine);z-index:-1;border-radius:4px;transform:rotate(-1.2deg)}
+.lede{font-size:19.5px;line-height:1.5;color:#2B3140;max-width:28em;margin:0 0 32px;font-weight:500}
+.lede strong{color:var(--ink);font-weight:800}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--ink);color:#fff;text-decoration:none;
+  font-family:"Bricolage Grotesque";font-weight:800;font-size:18px;
+  padding:15px 26px;border-radius:999px;border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--tangerine);
+  transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out);
+}
+.btn:active{transform:scale(.97) translate(2px,2px);box-shadow:2px 2px 0 var(--tangerine)}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--tangerine)}}
+.btn:focus-visible,.brand:focus-visible,.foot a:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.btn svg{width:18px;height:18px}
+.note{font-family:"DM Mono",monospace;font-size:12.5px;color:var(--muted);margin:0}
+
+/* map stage */
+.stage{position:relative;margin:0;aspect-ratio:600/600}
+.map{position:absolute;inset:0;width:100%;height:100%;border-radius:32px;border:2.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden;background:#EAF0FF}
+
+/* sticker cards */
+.stk{position:absolute;z-index:3;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
+.pin-card{left:7%;top:9%;width:46%;padding:12px 14px 13px;transform:rotate(-4deg)}
+.pin-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:13px;border:2px solid var(--ink);flex:none}
+.av.m{background:var(--tangerine);color:#fff}
+.av.j{background:var(--mint);color:var(--ink)}
+.av.k{background:var(--sun);color:var(--ink)}
+.av.s{background:var(--cobalt);color:#fff}
+.who{font-weight:800;font-size:14.5px;line-height:1.15}
+.who small{display:block;font-weight:500;font-family:"DM Mono",monospace;font-size:10.5px;color:var(--muted);letter-spacing:.03em}
+.kind{margin-left:auto;font-family:"DM Mono",monospace;font-size:10px;font-weight:500;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:var(--cobalt);color:#fff}
+.media{display:grid;grid-template-columns:1fr 64px;gap:8px}
+.wave{display:flex;align-items:center;gap:3px;height:48px;background:#EEF2FF;border-radius:10px;padding:0 9px}
+.wave i{flex:1;height:calc(var(--h)*32px);background:var(--cobalt);border-radius:2px}
+.vid{position:relative;border-radius:10px;overflow:hidden;border:1.5px solid var(--ink)}
+.vid svg{width:100%;height:100%}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);display:grid;place-items:center}
+.play i{display:block;width:0;height:0;border-left:7px solid var(--ink);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.pin-foot{display:flex;justify-content:space-between;margin-top:9px;font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.03em;color:var(--muted)}
+.pin-foot b{color:var(--tangerine);font-weight:500}
+
+.vid-card{right:6%;top:6%;width:30%;padding:8px;transform:rotate(5deg);background:var(--mint)}
+.vid-card .thumb{position:relative;border-radius:11px;overflow:hidden;border:2px solid var(--ink);aspect-ratio:4/3;background:#fff}
+.vid-card .thumb svg{width:100%;height:100%}
+.vid-card .cap{display:flex;align-items:center;gap:6px;padding:7px 3px 1px;font-weight:800;font-size:12.5px}
+.vid-card .cap .av{width:22px;height:22px;font-size:10px}
+
+.voice-pill{left:5%;bottom:8%;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:999px;transform:rotate(3deg);background:var(--sun)}
+.voice-pill .wave{height:30px;background:transparent;padding:0;gap:2.5px;width:74px}
+.voice-pill .wave i{background:var(--ink);height:calc(var(--h)*22px)}
+.voice-pill span{font-weight:800;font-size:13.5px;white-space:nowrap}
+
+.unlock{right:6%;bottom:7%;padding:10px 14px;transform:rotate(-3deg);background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:5px 5px 0 var(--tangerine)}
+.unlock b{display:block;font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;line-height:1;letter-spacing:-0.02em}
+.unlock span{font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.05em;color:#C9D3FF}
+
+.friends{position:absolute;z-index:4;display:flex}
+.friends .av{margin-left:-8px;box-shadow:0 0 0 2px #fff}
+.friends .av:first-child{margin-left:0}
+
+/* how: bento */
+.how{padding:24px 0 88px}
+.how-title{font-family:"Bricolage Grotesque";font-weight:800;font-variation-settings:"opsz" 96;font-size:clamp(34px,4.4vw,58px);line-height:.95;letter-spacing:-0.04em;margin:0 0 28px;max-width:14em}
+.how-title em{font-style:normal;color:var(--tangerine)}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:minmax(230px,auto);gap:18px}
+.tile{border:2.5px solid var(--ink);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:#fff;box-shadow:6px 6px 0 var(--ink);overflow:hidden;position:relative}
+.tile h3{font-family:"Bricolage Grotesque";font-weight:800;font-size:28px;line-height:1;letter-spacing:-0.03em;margin:0 0 8px}
+.tile p{margin:0;font-size:16px;font-weight:500;line-height:1.45}
+.tile.blue{background:var(--cobalt);color:#fff}
+.tile.orange{background:var(--tangerine);color:#fff}
+.tile.mint{background:var(--mint);color:var(--ink)}
+.places{display:flex;flex-wrap:wrap;gap:8px}
+.pl{font-family:"Bricolage Grotesque";font-weight:800;font-size:17px;padding:7px 14px;border-radius:999px;border:2px solid #fff;color:#fff}
+.pl:nth-child(2){background:#fff;color:var(--cobalt)}
+.pl:nth-child(4){background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.big-ring{align-self:flex-start;position:relative;width:110px;height:110px}
+.steps-mini{display:flex;gap:6px}
+.steps-mini i{width:12px;height:12px;border-radius:3px;background:var(--ink);opacity:.25}
+.steps-mini i.on{opacity:1}
+
+/* footer */
+.foot{border-top:2px solid var(--ink);background:#fff}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:28px;font-size:14px;color:var(--muted);font-weight:500}
+.foot p{margin:0}
+.foot a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise 520ms var(--ease-out) both}
+  .hero-copy>*:nth-child(2){animation-delay:60ms}
+  .hero-copy>*:nth-child(3){animation-delay:120ms}
+  .hero-copy>*:nth-child(4){animation-delay:180ms}
+  .stage{animation:pop 600ms var(--ease-out) 100ms both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .ring-pulse{animation:rp 2.8s var(--ease-out) infinite;transform-origin:300px 330px;transform-box:view-box}
+  @keyframes rp{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .stage{max-width:600px;width:100%;margin:0 auto}
+  .bento{grid-template-columns:1fr 1fr}
+  .tile.blue{grid-column:1 / -1}
+}
+@media (max-width:820px){
+  .wrap{padding:0 20px}
+  .top{height:66px}
+  .nav-tag{display:none}
+  .hero .wrap{padding-top:22px;padding-bottom:44px;gap:30px}
+  h1{font-size:clamp(50px,14.6vw,72px);margin-bottom:18px}
+  .lede{font-size:17px;margin-bottom:24px}
+  .chip-row{margin-bottom:16px}
+  .btn{font-size:17px;padding:14px 22px}
+  .map{border-radius:24px;box-shadow:7px 7px 0 var(--ink)}
+  .pin-card{width:58%;left:5%;top:6%;padding:10px 11px}
+  .vid-card{width:34%;right:4%;top:5%}
+  .voice-pill{left:4%;bottom:6%}
+  .unlock{right:4%;bottom:5%}
+  .how{padding:12px 0 60px}
+  .bento{grid-template-columns:1fr;gap:16px}
+  .tile{box-shadow:5px 5px 0 var(--ink);min-height:0}
+  .foot .wrap{flex-direction:column;align-items:flex-start;gap:8px}
+}
+.hero .wrap>*{min-width:0}
+@media (max-width:420px){
+  .pin-card{width:64%}
+  .media{grid-template-columns:1fr 54px}
+  .voice-pill span{font-size:12.5px}
+  .unlock b{font-size:19px}
+}
+@media (max-width:520px){
+  .stage{aspect-ratio:350/540}
+  .pin-card{left:4%;top:3.5%;width:68%;padding:10px 11px}
+  .pin-head .who{font-size:14px}
+  .vid-card{right:5%;top:39%;width:42%}
+  .vid-card .cap{font-size:12px}
+  .voice-pill{left:4%;bottom:3.5%;padding:7px}
+  .voice-pill .wave{width:58px}
+  .voice-pill span:last-child{display:none}
+  .unlock{right:4%;bottom:3.5%;padding:8px 11px}
+  .friends{left:auto;right:7%;top:auto;bottom:19%}
+}
+@media (max-width:360px){
+  .stage{aspect-ratio:320/560}
+  .pin-card{width:72%}
+  .vid-card{top:41%;width:44%}
+  .friends{right:8%;bottom:18%}
+  .unlock{padding:7px 10px}
+  .unlock b{font-size:17px}
+  .unlock span{font-size:9.5px}
+  .voice-pill{padding:6px}
+  .voice-pill .wave{width:50px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="pz-mark" viewBox="0 0 48 48">
+    <rect class="m-tile" width="48" height="48" rx="13"/>
+    <g class="m-px">
+      <rect x="16" y="8" width="6" height="6" rx="1.2"/><rect x="26" y="8" width="6" height="6" rx="1.2"/>
+      <rect x="8" y="16" width="6" height="6" rx="1.2"/><rect x="34" y="16" width="6" height="6" rx="1.2"/>
+      <rect x="8" y="26" width="6" height="6" rx="1.2"/><rect x="34" y="26" width="6" height="6" rx="1.2"/>
+      <rect x="16" y="32" width="6" height="6" rx="1.2"/><rect x="26" y="32" width="6" height="6" rx="1.2"/>
+      <rect x="21" y="39" width="6" height="6" rx="1.2"/>
+    </g>
+    <g class="m-wave">
+      <rect x="16.5" y="21" width="2.6" height="6" rx="1.3"/><rect x="20.6" y="17.5" width="2.6" height="13" rx="1.3"/>
+      <rect x="24.7" y="19.5" width="2.6" height="9" rx="1.3"/><rect x="28.8" y="22" width="2.6" height="4" rx="1.3"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Pixelz home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#pz-mark"/></svg>
+      <span class="wordmark">Pixelz</span>
+    </a>
+    <div class="top-right">
+      <span class="nav-tag">REAL-LIFE AR &middot; ON YOUR PHONE</span>
+      <span class="soon">Coming soon</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="chip-row"><span class="chip blue">Real-life AR</span><span class="chip">Voice + video pixels</span></p>
+        <h1 id="hero-title">
+          <span>Drop AR</span>
+          <span class="pop"><em>in real life.</em></span>
+        </h1>
+        <p class="lede">Pin voice and video pixels to real spots around your city. Friends walk up, <strong>unlock within 30 m</strong>, and play.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:hello@twohomebell.com?subject=Pixelz">
+            Tell me when it drops
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <p class="note">In private development</p>
+        </div>
+      </div>
+
+      <figure class="stage" aria-label="Illustrated daylight city block with AR pixel stickers from friends, a glowing 30 metre unlock ring around a park, and friend avatars nearby.">
+        <svg class="map" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="600" fill="#E9EFFF"/>
+          <!-- park -->
+          <path d="M196 214h214v232H196z" rx="18" fill="#C9F5E3"/>
+          <path d="M196 214h214v232H196z" fill="none" stroke="#9BE6C8" stroke-width="3"/>
+          <!-- river -->
+          <path d="M-20 540 C120 500 220 590 360 540 S560 500 640 540 L640 640 L-20 640z" fill="#BFD4FF"/>
+          <!-- blocks -->
+          <g fill="#FFFFFF" stroke="#0E1117" stroke-width="2.5" stroke-linejoin="round">
+            <rect x="26" y="24" width="140" height="120" rx="12"/>
+            <rect x="196" y="24" width="96" height="120" rx="12"/>
+            <rect x="322" y="24" width="88" height="120" rx="12"/>
+            <rect x="440" y="24" width="136" height="170" rx="12"/>
+            <rect x="26" y="214" width="140" height="110" rx="12"/>
+            <rect x="440" y="224" width="136" height="100" rx="12"/>
+            <rect x="26" y="354" width="140" height="120" rx="12"/>
+            <rect x="196" y="476" width="214" height="40" rx="10" fill="#FFFFFF"/>
+            <rect x="440" y="354" width="136" height="120" rx="12"/>
+          </g>
+          <!-- block details -->
+          <g fill="#FFD84D" stroke="#0E1117" stroke-width="2"><rect x="46" y="46" width="44" height="30" rx="6"/><rect x="470" y="250" width="50" height="30" rx="6"/></g>
+          <g fill="#FFB59E" stroke="#0E1117" stroke-width="2"><rect x="216" y="48" width="56" height="34" rx="6"/><rect x="60" y="386" width="60" height="34" rx="6"/></g>
+          <g fill="#C9D3FF" stroke="#0E1117" stroke-width="2"><rect x="470" y="60" width="76" height="44" rx="6"/><rect x="470" y="390" width="50" height="40" rx="6"/></g>
+          <!-- trees in park -->
+          <g stroke="#0E1117" stroke-width="2.5">
+            <circle cx="226" cy="244" r="16" fill="#00D68F"/><circle cx="382" cy="250" r="13" fill="#00D68F"/>
+            <circle cx="224" cy="416" r="14" fill="#00D68F"/><circle cx="386" cy="414" r="17" fill="#00D68F"/>
+          </g>
+          <!-- roads labels -->
+          <g font-family="DM Mono, monospace" font-size="11" fill="#4B5263" letter-spacing="1.5">
+            <text x="30" y="190">MARKET ST</text>
+            <text x="444" y="492">5TH AVE</text>
+          </g>
+          <!-- 30m unlock ring -->
+          <ellipse class="ring-pulse" cx="300" cy="330" rx="96" ry="70" fill="none" stroke="#FF541F" stroke-width="3"/>
+          <ellipse cx="300" cy="330" rx="96" ry="70" fill="#FF541F" fill-opacity=".10" stroke="#FF541F" stroke-width="3" stroke-dasharray="8 7"/>
+          <ellipse cx="300" cy="330" rx="52" ry="38" fill="none" stroke="#FF541F" stroke-width="2" stroke-opacity=".5"/>
+          <!-- main pixel pin in the park -->
+          <g transform="translate(300 322)">
+            <ellipse cx="0" cy="8" rx="16" ry="6" fill="#0E1117" opacity=".18"/>
+            <path d="M0 6 C-26 -26 -30 -40 -30 -52 A30 30 0 1 1 30 -52 C30 -40 26 -26 0 6z" fill="#2355FF" stroke="#0E1117" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="#fff"><rect x="-9" y="-66" width="3.5" height="10" rx="1.7"/><rect x="-3.5" y="-72" width="3.5" height="22" rx="1.7"/><rect x="2" y="-69" width="3.5" height="16" rx="1.7"/><rect x="7.5" y="-65" width="3.5" height="8" rx="1.7"/></g>
+          </g>
+          <!-- other pixels -->
+          <g transform="translate(96 262)">
+            <path d="M0 4 C-16 -16 -19 -25 -19 -32 A19 19 0 1 1 19 -32 C19 -25 16 -16 0 4z" fill="#FF541F" stroke="#0E1117" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="0" cy="-32" r="6" fill="#fff"/>
+          </g>
+          <g transform="translate(506 300)">
+            <path d="M0 4 C-16 -16 -19 -25 -19 -32 A19 19 0 1 1 19 -32 C19 -25 16 -16 0 4z" fill="#FFD84D" stroke="#0E1117" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="0" cy="-32" r="6" fill="#0E1117"/>
+          </g>
+          <!-- you are here -->
+          <g transform="translate(300 470)">
+            <circle r="16" fill="#2355FF" fill-opacity=".18"/>
+            <circle r="9" fill="#2355FF" stroke="#fff" stroke-width="3.5"/>
+          </g>
+          <path d="M300 456 C300 430 300 420 300 404" stroke="#2355FF" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Maya's voice + video AR drop -->
+        <div class="stk pin-card" aria-hidden="true">
+          <div class="pin-head">
+            <span class="av m">M</span>
+            <span class="who">Maya dropped a pixel<small>RIVERSIDE PARK &middot; 51.5074&deg; N</small></span>
+            <span class="kind">AR</span>
+          </div>
+          <div class="media">
+            <div class="wave"><i style="--h:.3"></i><i style="--h:.6"></i><i style="--h:.9"></i><i style="--h:.45"></i><i style="--h:1"></i><i style="--h:.7"></i><i style="--h:.35"></i><i style="--h:.85"></i><i style="--h:.55"></i><i style="--h:.25"></i><i style="--h:.75"></i></div>
+            <div class="vid">
+              <svg viewBox="0 0 64 48" preserveAspectRatio="xMidYMid slice"><rect width="64" height="48" fill="#BFD4FF"/><circle cx="48" cy="14" r="8" fill="#FFD84D"/><path d="M0 40 16 22l12 12 10-9 26 19v4H0z" fill="#00D68F"/><path d="M0 44 22 32l14 10 28-12v18H0z" fill="#2355FF" opacity=".55"/></svg>
+              <span class="play"><span><i></i></span></span>
+            </div>
+          </div>
+          <div class="pin-foot"><span>VOICE + VIDEO &middot; 0:14</span><b>LOCKED</b></div>
+        </div>
+
+        <!-- video sticker -->
+        <div class="stk vid-card" aria-hidden="true">
+          <div class="thumb">
+            <svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><rect width="120" height="90" fill="#FFE7A3"/><circle cx="30" cy="26" r="12" fill="#FF541F"/><path d="M0 70 34 40l24 22 20-16 42 30v14H0z" fill="#2355FF"/><g fill="#0E1117"><rect x="70" y="20" width="6" height="22" rx="2" transform="rotate(20 73 31)"/><rect x="84" y="16" width="6" height="26" rx="2" transform="rotate(-10 87 29)"/></g></svg>
+            <span class="play"><span><i></i></span></span>
+          </div>
+          <div class="cap"><span class="av k">K</span>Kai &middot; concert</div>
+        </div>
+
+        <!-- voice preview pill -->
+        <div class="stk voice-pill" aria-hidden="true">
+          <span class="av j">J</span>
+          <span class="wave"><i style="--h:.4"></i><i style="--h:.8"></i><i style="--h:.5"></i><i style="--h:1"></i><i style="--h:.6"></i><i style="--h:.3"></i><i style="--h:.9"></i><i style="--h:.5"></i><i style="--h:.7"></i></span>
+          <span>Jules &middot; cafe corner</span>
+        </div>
+
+        <!-- unlock badge -->
+        <div class="stk unlock" aria-hidden="true">
+          <b>30 m to unlock</b>
+          <span>WALK UP &middot; PLAY ONCE</span>
+        </div>
+
+        <!-- friends nearby -->
+        <div class="friends" style="left:52%;top:72.5%" aria-hidden="true">
+          <span class="av s">S</span><span class="av m">M</span><span class="av k">K</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="how-title" id="how-title">Hide it in a place. <em>Make them come find it.</em></h2>
+      <div class="bento">
+        <article class="tile blue">
+          <div class="places"><span class="pl">Parks</span><span class="pl">Cafes</span><span class="pl">Streets</span><span class="pl">Concerts</span></div>
+          <div>
+            <h3>Pin it where you are</h3>
+            <p>Record a voice note or a short video and drop it as an AR pixel at the exact spot you're standing in. It stays there, waiting.</p>
+          </div>
+        </article>
+        <article class="tile">
+          <div class="steps-mini" aria-hidden="true">
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+              <rect x="6" y="6" width="108" height="108" rx="20" fill="#E9EFFF" stroke="#0E1117" stroke-width="2.5"/>
+              <path d="M20 80 50 50l20 16 30-34" stroke="#2355FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
+              <circle cx="100" cy="32" r="11" fill="#FF541F" stroke="#0E1117" stroke-width="2.5"/>
+              <circle cx="20" cy="84" r="8" fill="#2355FF" stroke="#fff" stroke-width="3"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Spot it on the map</h3>
+            <p>Friends see that a pixel is waiting nearby, on the map and through their phone camera.</p>
+          </div>
+        </article>
+        <article class="tile mint">
+          <div class="big-ring" aria-hidden="true">
+            <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+              <circle cx="55" cy="55" r="50" stroke="#0E1117" stroke-width="3" stroke-dasharray="7 6"/>
+              <circle cx="55" cy="55" r="32" fill="#FFD84D" stroke="#0E1117" stroke-width="3"/>
+              <text x="55" y="62" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="#0E1117">30 m</text>
+            </svg>
+          </div>
+          <div>
+            <h3>Walk up to unlock</h3>
+            <p>It only opens once you're within 30 metres. Showing up is how you play it.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Pixelz &middot; <a href="https://twohomebell.com">A TwoHomeBell project</a></p>
+    <p>Questions: <a href="mailto:hello@twohomebell.com?subject=Pixelz">hello@twohomebell.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
